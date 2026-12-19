@@ -9,9 +9,11 @@ import { services, type Service } from "@/config/site";
 export const SERVICE_ITEMS: Record<string, readonly string[]> = {
   photography: ["photos", "photo_drone", "tour_bundle", "classic", "walkthrough_bundle", "aerial_bundle", "grand", "extra_images"],
   aerial: ["drone_photos", "drone_video", "aerial_package", "drone_addon", "drone_video_addon"],
-  tours: ["tour", "tour_bundle", "classic", "floor_plan_large", "floor_plan_schematic", "floor_plan_3d", "floor_plan_cad"],
+  tours: ["tour", "tour_bundle", "classic"],
   video: ["walkthrough_showcase", "walkthrough_complete", "walkthrough_bundle", "agent_tour", "advanced_imaging"],
+  "floor-plans": ["floor_plan_large", "floor_plan_schematic", "floor_plan_3d", "floor_plan_cad"],
   twilight: ["twilight", "virtual_twilight"],
+  testimonials: [], // quoted: not in the price list yet
   staging: ["virtual_staging"],
   portraits: ["portrait_session", "group_portrait", "large_group", "portrait_extra_person", "portrait_small_group", "portrait_retouch"],
 };

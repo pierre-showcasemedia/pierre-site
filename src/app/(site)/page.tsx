@@ -29,21 +29,27 @@ const jsonLd = {
   knowsAbout: ["Real estate photography", "Commercial photography", "Drone photography", "Floor plans", "Matterport 3D tours", "Zillow 3D tours", "Real estate video", "Business portraits"],
 };
 
-// What we do, at a glance, just below the landing video (Pierre, Nov 23 2026:
-// short, like bullet points; "ready in 24 hours" is standard now, so it's out).
-// A first draft for Pierre to rewrite.
+// What we do, at a glance, just below the landing video. Pierre's own words
+// (his change list, Dec 18 2026).
 const included = [
-  { title: "Showcase Photography", body: "Up to 40 images with HDR detail, window views, blue skies and green grass." },
-  { title: "Video", body: "Walkthrough and aerial films edited to music, with an agent guided tour if you want one." },
-  { title: "Drone and 3D tours", body: "Aerials from an FAA certified pilot, and Matterport or Zillow tours." },
-  { title: "Free floor plan*", body: "A basic floor plan with dimensions with every Showcase Photography shoot, up to 3,000 sq ft scanned." },
+  { title: "Showcase Photography", href: "/services/photography", body: "Make an amazing 1st impression and sell faster. Professional photos that capture the story of the property, with window views, green grass, blue skies and a free floor plan*." },
+  { title: "Drone Aerials", href: "/services/aerial", body: "Add perspective and highlight surrounding features with breathtaking aerial photos and video." },
+  { title: "3D Virtual Tours", href: "/services/tours", body: "Immersive self-guided Matterport or Zillow 3D virtual tours let remote clients explore at their own pace." },
+  { title: "Walkthrough Videography", href: "/services/video", body: "Walkthrough and Agent Tour films set to music with advanced imaging options that elevate your property." },
 ];
+
+// Pierre, Dec 18 2026: these three photos take the first, second and fourth
+// places in the homepage portfolio grid.
+const portfolioUpdates: Record<number, { src: string }> = {
+  0: { src: "/images/site/home-portfolio-3.jpg" },
+  1: { src: "/images/site/home-portfolio-1.jpg" },
+  3: { src: "/images/site/home-portfolio-2.jpg" },
+};
 
 export default function Home() {
   // A mixed taste of the portfolio: photos taken in turn from each collection.
   const photoSets = projects.filter((p) => !p.videos.length).map((p) => p.images);
-  const selected = Array.from({ length: 6 }, (_, i) => photoSets[i % photoSets.length]?.[Math.floor(i / photoSets.length) + 1]).filter(Boolean);
-  const lead = projects[0];
+  const selected = Array.from({ length: 6 }, (_, i) => portfolioUpdates[i] ?? photoSets[i % photoSets.length]?.[Math.floor(i / photoSets.length) + 1]).filter(Boolean);
 
   return (
     <>
@@ -75,10 +81,12 @@ export default function Home() {
       <section className="border-b border-line">
         <div className="mx-auto grid max-w-[1600px] gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
           {included.map((item, i) => (
-            <Reveal key={item.title} delay={i * 90} className="bg-paper px-5 py-10 md:px-10 md:py-14">
-              <p className="label text-accent">{String(i + 1).padStart(2, "0")}</p>
-              <h2 className="display mt-4 text-2xl md:text-[1.7rem]">{item.title}</h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{item.body}</p>
+            <Reveal key={item.title} delay={i * 90} className="bg-paper">
+              <Link href={item.href} className="group block h-full px-5 py-10 md:px-10 md:py-14">
+                <p className="label text-accent">{String(i + 1).padStart(2, "0")}</p>
+                <h2 className="display mt-4 text-2xl transition-colors group-hover:text-accent md:text-[1.7rem]">{item.title}</h2>
+                <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{item.body}</p>
+              </Link>
             </Reveal>
           ))}
         </div>
@@ -91,13 +99,15 @@ export default function Home() {
             <p className="label text-mute">Showcase Media</p>
           </Reveal>
           <Reveal className="md:col-span-9" delay={120}>
-            <p className="display text-[1.7rem] leading-[1.2] md:text-[2.5rem] md:leading-[1.15]">
-              Award-winning photography, drone, 3D tours and video for the agents, builders and businesses of {site.market}.{" "}
-              <span className="text-mute">A free floor plan* comes with every Showcase Photography shoot.</span>
+            <h2 className="display text-[1.7rem] leading-[1.2] md:text-[2.5rem] md:leading-[1.15]">
+              Your listing partner in Southern Wisconsin.
+            </h2>
+            <p className="mt-8 max-w-3xl text-[17px] leading-relaxed text-ink-soft md:text-xl md:leading-relaxed">
+              Showcase Media LLC is a full service commercial and real estate media company, specializing in award-winning photography, drone aerials, virtual tours, and videography.
             </p>
             <div className="mt-12 grid gap-8 border-t border-line pt-8 text-[15px] leading-relaxed text-ink-soft sm:grid-cols-2">
-              <p>With a 30 year track record of stunning visuals and personalized service, Showcase Media helps your property get the attention it deserves: residential, commercial, architectural, rentals, timelapse and business portraits.</p>
-              <p>Book online in about two minutes, or call or text us. No waiting days: we respond extremely quickly and look forward to working with you.</p>
+              <p>Serving the Greater Madison, Dane County, Southern Wisconsin and Northern Illinois areas. With over 30 years creating stunning visuals and personalized service, our work will help garner the attention your business and property deserves.</p>
+              <p>Book easily online in two minutes, or contact us to discuss how we can help streamline the process and bring you results.</p>
               <p className="text-sm text-mute sm:col-span-2">*Included up to 3,000 sq ft of total scanned space, garages, basements and unfinished areas included. Larger floor plans are $30 to $75.</p>
             </div>
           </Reveal>
@@ -139,63 +149,42 @@ export default function Home() {
               </p>
             </Reveal>
           </div>
-          <div className="mt-14 grid gap-x-4 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-            {services.slice(0, 4).map((s, i) => (
-              <Reveal key={s.slug} delay={i * 100}>
+          {/* Pierre, Dec 18 2026: titles only, three to a row. */}
+          <div className="mt-14 grid gap-x-4 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {services.filter((s) => !s.quoted).map((s, i) => (
+              <Reveal key={s.slug} delay={(i % 3) * 100}>
                 <Link href={s.href ?? "/services"} className="group block">
-                  <div className="relative aspect-[4/5] overflow-hidden bg-shell">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-shell">
                     <ServiceMedia
                       service={s}
-                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                       className="transition-transform duration-[1.6s] ease-out group-hover:scale-[1.04]"
                     />
-                    {s.included ? (
-                      <span className="label absolute left-4 top-4 bg-white px-3 py-2 text-[10px] text-ink">Included</span>
-                    ) : null}
                   </div>
-                  <p className="label mt-6 text-accent">{String(i + 1).padStart(2, "0")}</p>
-                  <h3 className="display mt-3 text-2xl md:text-3xl">{s.short}</h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{s.body}</p>
+                  <div className="mt-5 flex items-center justify-between gap-4 border-b border-line pb-4">
+                    <h3 className="display text-xl md:text-2xl">{s.name}</h3>
+                    <span aria-hidden className="text-accent transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+                  </div>
                 </Link>
               </Reveal>
             ))}
           </div>
-          <div className="mt-14 flex flex-wrap items-center gap-6 border-t border-line pt-8">
+          <div className="mt-14 border-t border-line pt-8">
             <Link href="/services" className="btn btn-ghost">All services</Link>
-            <p className="text-[15px] text-mute">
-              Also: {services.slice(4).map((s) => s.name.toLowerCase()).join(", ")}.
-            </p>
           </div>
         </div>
       </section>
 
-      {/* 6. Featured listing */}
-      {lead ? (
-        <section className="bg-night py-24 text-white md:py-36">
-          <div className="mx-auto max-w-[1600px] px-5 md:px-10">
-            <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-              <Reveal className="lg:col-span-4">
-                <p className="label text-white/50">Featured work</p>
-                <h2 className="display mt-4 text-5xl md:text-6xl">{lead.name}</h2>
-                <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-white/70">{lead.headline}</p>
-                <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-white/55">{lead.images.length} photos, with Showcase editing on every image.</p>
-                <Link href="/portfolio" className="btn btn-light mt-10">See the portfolio</Link>
-              </Reveal>
-              <Reveal className="lg:col-span-8" delay={140}>
-                <div className="grid grid-cols-2 gap-3">
-                  {[lead.images[1], lead.images[10], lead.images[13]].filter(Boolean).map((im, i) => (
-                    <Link key={im.src} href="/portfolio" className={`relative block overflow-hidden ${i === 0 ? "col-span-2 aspect-[16/9]" : "aspect-[4/3]"}`}>
-                      <Image src={im.src} alt={`${lead.name}, photo ${i + 2}`} fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover transition-transform duration-[1.6s] ease-out hover:scale-[1.03]" />
-                    </Link>
-                  ))}
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-      ) : null}
+      {/* 6. Pierre's line (Dec 18 2026) */}
+      <section className="mx-auto max-w-[1600px] px-5 pt-24 md:px-10 md:pt-36">
+        <Reveal>
+          <blockquote className="display mx-auto max-w-5xl text-center text-[2rem] leading-[1.15] md:text-[3.25rem]">
+            Photography emphasizes how a home looks, video captures how a home feels.
+          </blockquote>
+        </Reveal>
+      </section>
 
-      {/* 7. About teaser */}
+      {/* 7. About teaser (Pierre updates this himself) */}
       <section className="mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-36">
         <div className="grid gap-12 md:grid-cols-12 md:items-center">
           <Reveal className="md:col-span-3">
@@ -244,7 +233,7 @@ export default function Home() {
       {/* 9. Trusted by: the brokerages' logos once they arrive, else their names */}
       {brokerageLogos.length > 0 ? (
         <section className="overflow-hidden border-y border-line py-12 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-          <p className="label mb-8 text-center text-mute">Trusted by agents at</p>
+          <p className="label mb-8 text-center text-mute">Trusted by agents and businesses at</p>
           <div className="flex w-max animate-marquee">
             {[0, 1].map((k) => (
               <div key={k} className="flex shrink-0 items-center" aria-hidden={k === 1}>

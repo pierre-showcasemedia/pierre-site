@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const ANCHORS: Record<string, readonly string[]> = {
   packages: ["photography"],
   "on-their-own": ["aerial", "tours", "video"],
-  "add-ons": ["twilight", "staging"],
+  "add-ons": ["floor-plans", "twilight", "staging"],
   portraits: ["portraits"],
 };
 

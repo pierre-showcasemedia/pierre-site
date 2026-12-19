@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { nav, site } from "@/config/site";
+import { nav, services, site } from "@/config/site";
 import { Logo } from "./Logo";
 
 // Floats transparent over the homepage hero, solid on every inner page and once you scroll.
@@ -51,16 +51,45 @@ export function Nav({ solid = false }: { solid?: boolean }) {
           </Link>
 
           <nav className="hidden items-center gap-9 lg:flex" aria-label="Main">
-            {nav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={pathname.startsWith(item.href) ? "page" : undefined}
-                className="label link-underline pb-1"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {nav.map((item) =>
+              item.href === "/services" ? (
+                // Pierre, Dec 18 2026: every service in a menu that opens on hover (and on keyboard focus).
+                <div key={item.href} className="group relative">
+                  <Link
+                    href={item.href}
+                    aria-current={pathname.startsWith(item.href) ? "page" : undefined}
+                    aria-haspopup="true"
+                    className="label link-underline pb-1"
+                  >
+                    {item.label}
+                  </Link>
+                  <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-6 opacity-0 transition-[opacity,visibility] duration-300 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                    <ul className="w-72 border border-line bg-paper py-3 text-ink shadow-[0_24px_48px_-24px_rgba(0,0,0,0.25)]">
+                      {services.map((s) => (
+                        <li key={s.slug}>
+                          <Link
+                            href={`/services/${s.slug}`}
+                            aria-current={pathname === `/services/${s.slug}` ? "page" : undefined}
+                            className="block px-6 py-2.5 text-[15px] transition-colors hover:bg-sand hover:text-accent"
+                          >
+                            {s.name}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ) : (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={pathname.startsWith(item.href) ? "page" : undefined}
+                  className="label link-underline pb-1"
+                >
+                  {item.label}
+                </Link>
+              ),
+            )}
           </nav>
 
           <div className="hidden items-center gap-6 lg:flex">
@@ -89,7 +118,7 @@ export function Nav({ solid = false }: { solid?: boolean }) {
 
       {/* Mobile menu */}
       <div
-        className={`fixed inset-0 z-40 flex flex-col bg-night px-6 pb-10 pt-28 text-white transition-opacity duration-500 lg:hidden ${
+        className={`fixed inset-0 z-40 flex flex-col overflow-y-auto bg-night px-6 pb-10 pt-28 text-white transition-opacity duration-500 lg:hidden ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
@@ -105,8 +134,17 @@ export function Nav({ solid = false }: { solid?: boolean }) {
               {item.label}
             </Link>
           ))}
+          <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-white/15 pt-5">
+            {services.map((s) => (
+              <li key={s.slug}>
+                <Link href={`/services/${s.slug}`} onClick={() => setOpen(false)} className="text-[15px] text-white/70 hover:text-white">
+                  {s.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
-        <div className="mt-auto flex flex-col gap-4">
+        <div className="mt-auto flex flex-col gap-4 pt-10">
           <Link href="/book" onClick={() => setOpen(false)} className="btn btn-light w-full">Book a Shoot</Link>
           <a href={site.portalUrl} className="label text-center text-white/70">Client Login</a>
           {site.pastGalleries.show ? <a href={site.pastGalleries.url} className="label text-center text-white/50">{site.pastGalleries.label}</a> : null}

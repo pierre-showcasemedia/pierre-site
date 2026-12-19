@@ -58,7 +58,11 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           <p className="mt-10 max-w-2xl text-[17px] leading-relaxed text-ink-soft">{s.body}</p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link href="/book" className="btn">Book a Shoot</Link>
-            <Link href={`/pricing#${s.slug}`} className="btn btn-ghost">See pricing</Link>
+            {s.quoted ? (
+              <Link href="/contact" className="btn btn-ghost">Ask for a quote</Link>
+            ) : (
+              <Link href={`/pricing#${s.slug}`} className="btn btn-ghost">See pricing</Link>
+            )}
             {s.examples ? <Link href={s.examples} className="btn btn-ghost">See examples</Link> : null}
           </div>
         </Reveal>
@@ -100,6 +104,19 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 </li>
               ))}
             </ul>
+          </Reveal>
+        </section>
+      ) : s.quoted ? (
+        <section className="mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-32">
+          <Reveal className="grid gap-10 md:grid-cols-12">
+            <div className="md:col-span-4">
+              <p className="label text-mute">Pricing</p>
+              <h2 className="display mt-4 text-4xl md:text-5xl">Quoted</h2>
+            </div>
+            <div className="md:col-span-8">
+              <p className="max-w-2xl text-[17px] leading-relaxed text-ink-soft">Every project is different, so we quote each one. Tell us what you have in mind and we reply quickly.</p>
+              <Link href="/contact" className="btn mt-8">Ask for a quote</Link>
+            </div>
           </Reveal>
         </section>
       ) : null}

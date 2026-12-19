@@ -11,7 +11,7 @@ export function Footer() {
           <div className="md:col-span-5">
             <Logo tone="white" variant="stacked" className="h-[104px] w-auto" />
             <p className="display mt-10 max-w-md text-4xl text-white/90 md:text-5xl">
-              Award-winning real estate and commercial photography.
+              Elevate your brand and showcase your listing.
             </p>
             <Link href="/book" className="btn btn-light mt-10">Book a Shoot</Link>
           </div>

@@ -109,11 +109,52 @@ export const nav = [
 // Brokerages named in his testimonials (his current site).
 export const trustedBy: string[] = ["Stark Company Realtors", "Accord Realty", "eXp Realty", "Lauer Realty Group"];
 
-// Brokerage logos for "Trusted by" (Pierre's Dropbox folder, Nov 22 2026).
-// Empty until the files arrive: then the home page shows these logos in
-// place of the names above. Files go in public/images/brokerages/, one per
-// brokerage, transparent PNG or SVG; w and h are the file's pixel size.
-export const brokerageLogos: { name: string; src: string; w: number; h: number }[] = [];
+// Brokerage and client logos for "Trusted by" (Pierre's Google Drive folder,
+// Dec 18 2026), trimmed and sized by us. The home page shows these in place
+// of the names above. Files are in public/images/brokerages/; w and h are
+// the file's pixel size.
+export const brokerageLogos: { name: string; src: string; w: number; h: number }[] = [
+  { name: "Accord Realty", src: "/images/brokerages/accordrealty.png", w: 437, h: 128 },
+  { name: "Alvarado Real Estate Group", src: "/images/brokerages/alvaradoregroup.png", w: 357, h: 141 },
+  { name: "A Way Home", src: "/images/brokerages/awayhomelogo-horiz.png", w: 470, h: 160 },
+  { name: "Badger Realty", src: "/images/brokerages/badgerrealty.png", w: 182, h: 77 },
+  { name: "Browning Real Estate Group", src: "/images/brokerages/browningregroup.png", w: 272, h: 160 },
+  { name: "Buell Real Estate Group", src: "/images/brokerages/buellregroup.png", w: 172, h: 121 },
+  { name: "Bunbury & Associates", src: "/images/brokerages/bunburyassociates.png", w: 270, h: 155 },
+  { name: "Castle Realty", src: "/images/brokerages/castlerealty.png", w: 125, h: 160 },
+  { name: "Century 21", src: "/images/brokerages/century21.png", w: 329, h: 153 },
+  { name: "Christie's International Real Estate", src: "/images/brokerages/christiesinternationalre.png", w: 200, h: 124 },
+  { name: "Collective Real Estate Group", src: "/images/brokerages/collectiveregroup.png", w: 327, h: 160 },
+  { name: "Compass", src: "/images/brokerages/compassrealty.png", w: 725, h: 160 },
+  { name: "Erchull Real Estate Group", src: "/images/brokerages/erchullregroup.png", w: 274, h: 160 },
+  { name: "eXp Realty", src: "/images/brokerages/exprealty.png", w: 308, h: 160 },
+  { name: "Fair Deal Home Buyers", src: "/images/brokerages/fairdealhomebuyers.png", w: 436, h: 117 },
+  { name: "First Weber", src: "/images/brokerages/firstweber.png", w: 312, h: 160 },
+  { name: "Home Team 4U", src: "/images/brokerages/hometeam4u.png", w: 141, h: 147 },
+  { name: "Husky Homes", src: "/images/brokerages/huskyhomes.png", w: 317, h: 160 },
+  { name: "Investors Associated", src: "/images/brokerages/investorsassociated.png", w: 358, h: 160 },
+  { name: "Keller Williams", src: "/images/brokerages/kellerywilliams.png", w: 331, h: 151 },
+  { name: "Lauer Realty Group", src: "/images/brokerages/lauerregroup.png", w: 154, h: 160 },
+  { name: "LeGrand", src: "/images/brokerages/legrand.png", w: 417, h: 96 },
+  { name: "Mad City Dream Homes", src: "/images/brokerages/madcitydreamhomes.png", w: 126, h: 160 },
+  { name: "Midwest Solar", src: "/images/brokerages/midwestsolar.png", w: 197, h: 139 },
+  { name: "Minter Team", src: "/images/brokerages/minterteam.png", w: 202, h: 71 },
+  { name: "Real Broker", src: "/images/brokerages/real.png", w: 307, h: 140 },
+  { name: "Realty Executives", src: "/images/brokerages/realtyexecutives.png", w: 214, h: 101 },
+  { name: "RE/MAX Preferred", src: "/images/brokerages/remaxpreferred.png", w: 326, h: 97 },
+  { name: "Restaino & Associates", src: "/images/brokerages/restainoassociates.png", w: 339, h: 160 },
+  { name: "Rockwood Realty", src: "/images/brokerages/rockwoodrealty.png", w: 214, h: 92 },
+  { name: "Sara Investment Real Estate", src: "/images/brokerages/sarainvestmentre.png", w: 205, h: 48 },
+  { name: "Shorewest Realtors", src: "/images/brokerages/shorewestrealtors.png", w: 180, h: 78 },
+  { name: "Sprinkman Real Estate", src: "/images/brokerages/sprinkmanre.png", w: 121, h: 160 },
+  { name: "Stark Company Realtors", src: "/images/brokerages/stark.png", w: 338, h: 160 },
+  { name: "SVA Certified Public Accountants", src: "/images/brokerages/svacertifiedpublicaccountants.png", w: 102, h: 160 },
+  { name: "TASC", src: "/images/brokerages/tasc.png", w: 188, h: 72 },
+  { name: "The 608", src: "/images/brokerages/the608.png", w: 171, h: 44 },
+  { name: "The Hub Realty", src: "/images/brokerages/thehubrealty.png", w: 357, h: 131 },
+  { name: "Veridian Homes", src: "/images/brokerages/veridianhomes.png", w: 250, h: 160 },
+  { name: "Wisconsin School of Business", src: "/images/brokerages/wisschoolofbusiness.png", w: 336, h: 136 },
+];
 
 // Business portraits (Pierre's Dropbox folder, Nov 22 2026), shown on the
 // Business Portraits page. Empty until the files arrive. Files go in
@@ -173,6 +214,7 @@ export type Service = {
   href?: string; // where the home page card goes: the service's own page, /services/[slug]
   examples?: string; // where "See examples" goes on /services; no link when there are no examples yet
   included?: boolean; // comes with every shoot
+  quoted?: boolean; // not in the price list yet: the page reads "Quoted" and links to Contact
 };
 
 export const services: Service[] = [
@@ -196,30 +238,30 @@ export const services: Service[] = [
   },
   {
     slug: "tours",
-    name: "3D Virtual Tours & Floor Plans",
-    short: "3D & Floor Plans",
-    body: "Matterport and Zillow 3D virtual tours, hosted for up to a year, with a free basic floor plan* up to 3,000 sq ft scanned. Larger, schematic, 3D and CAD floor plans on request.",
+    name: "3D Virtual Tours",
+    short: "3D Tours",
+    body: "Immersive self-guided Matterport or Zillow 3D virtual tours let remote clients explore at their own pace. Hosted for up to a year, with a free basic floor plan* up to 3,000 sq ft scanned.",
     image: "/images/site/service-3d-tours.jpg",
     clip: null,
     href: "/services/tours",
   },
   {
     slug: "video",
-    name: "Video Walkthroughs",
-    short: "Video",
-    body: "Walkthrough videos edited to music with aerial intro and closing clips, an agent guided tour option, and advanced imaging effects.",
+    name: "Walkthrough Videography",
+    short: "Walkthrough Video",
+    body: "Walkthrough and Agent Tour films set to music with advanced imaging options that elevate your property. Aerial intro and closing clips come with every film.",
     image: "/images/site/service-walkthrough.jpg",
     clip: null,
     href: "/services/video", examples: "/portfolio/video",
   },
   {
-    slug: "twilight",
-    name: "Twilight & Virtual Twilight",
-    short: "Twilight",
-    body: "Real twilight photography near dusk, or virtual twilight from your daytime exteriors.",
-    image: "/images/site/service-twilight.jpg",
+    slug: "floor-plans",
+    name: "Floor Plans",
+    short: "Floor Plans",
+    body: "A free basic floor plan* with dimensions comes with every Showcase Photography shoot and every 3D tour, up to 3,000 sq ft of total scanned space. Larger, schematic, 3D and CAD floor plans on request.",
+    image: "/images/site/service-floor-plans.jpg",
     clip: null,
-    href: "/services/twilight", examples: "/portfolio",
+    href: "/services/floor-plans",
   },
   {
     slug: "staging",
@@ -229,6 +271,25 @@ export const services: Service[] = [
     image: "/images/site/service-staging.jpg",
     clip: null,
     href: "/services/staging",
+  },
+  {
+    slug: "twilight",
+    name: "Virtual Twilight",
+    short: "Twilight",
+    body: "Real twilight photography near dusk, or virtual twilight from your daytime exteriors.",
+    image: "/images/site/service-twilight.jpg",
+    clip: null,
+    href: "/services/twilight", examples: "/portfolio",
+  },
+  {
+    slug: "testimonials",
+    name: "Video Testimonials",
+    short: "Testimonials",
+    body: "Short filmed testimonials from your clients, for your website and social media. Tell us about your project and we send a quote.",
+    image: "/images/site/service-testimonials.jpg",
+    clip: null,
+    href: "/services/testimonials",
+    quoted: true,
   },
   {
     slug: "portraits",

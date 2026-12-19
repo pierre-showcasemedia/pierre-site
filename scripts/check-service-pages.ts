@@ -27,7 +27,7 @@ async function main() {
   // 1. Service pages
   for (const s of services) {
     ok(s.href === `/services/${s.slug}`, `${s.slug}: the home page card goes to its own page`);
-    ok(SERVICE_ITEMS[s.slug]?.length, `${s.slug}: lists what can be booked`);
+    ok(s.quoted ? SERVICE_ITEMS[s.slug]?.length === 0 : SERVICE_ITEMS[s.slug]?.length, `${s.slug}: lists what can be booked (a quoted service lists nothing)`);
     for (const id of SERVICE_ITEMS[s.slug] ?? []) ok(itemDef(id), `${s.slug}: ${id} is in the price table`);
     ok(itemsFor(s.slug).every((i) => !i.adminOnly), `${s.slug}: no admin-only item on the page`);
   }

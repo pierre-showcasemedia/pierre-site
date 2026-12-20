@@ -32,7 +32,7 @@ const jsonLd = {
 // What we do, at a glance, just below the landing video. Pierre's own words
 // (his change list, Dec 18 2026).
 const included = [
-  { title: "Showcase Photography", href: "/services/photography", body: "Make an amazing 1st impression and sell faster. Professional photos that capture the story of the property, with window views, green grass, blue skies and a free floor plan*." },
+  { title: "Showcase Photography", href: "/services/photography", body: "Make an amazing 1st impression and sell faster. Professional photos that capture the story of the property, with window views, green grass, blue skies, a free floor plan*, and one virtual twilight exterior to grab attention." },
   { title: "Drone Aerials", href: "/services/aerial", body: "Add perspective and highlight surrounding features with breathtaking aerial photos and video." },
   { title: "3D Virtual Tours", href: "/services/tours", body: "Immersive self-guided Matterport or Zillow 3D virtual tours let remote clients explore at their own pace." },
   { title: "Walkthrough Videography", href: "/services/video", body: "Walkthrough and Agent Tour films set to music with advanced imaging options that elevate your property." },

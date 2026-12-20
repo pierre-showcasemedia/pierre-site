@@ -282,16 +282,6 @@ export const services: Service[] = [
     href: "/services/twilight", examples: "/portfolio",
   },
   {
-    slug: "testimonials",
-    name: "Video Testimonials",
-    short: "Testimonials",
-    body: "Short filmed testimonials from your clients, for your website and social media. Tell us about your project and we send a quote.",
-    image: "/images/site/service-testimonials.jpg",
-    clip: null,
-    href: "/services/testimonials",
-    quoted: true,
-  },
-  {
     slug: "portraits",
     name: "Business Portraits",
     short: "Portraits",

@@ -5,7 +5,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { Reveal } from "@/components/Reveal";
 import { ServiceMedia } from "@/components/ServiceMedia";
 import { ToursSection } from "@/components/ToursSection";
-import { portraitGallery, services, site } from "@/config/site";
+import { floorPlanGallery, portraitGallery, services, site } from "@/config/site";
 import { Gallery } from "@/components/Gallery";
 import { getService, itemsFor } from "@/lib/service-catalog";
 
@@ -82,6 +82,18 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           </Reveal>
           <div className="mt-10">
             <Gallery images={portraitGallery} alt={`${site.name} business portraits`} />
+          </div>
+        </section>
+      ) : null}
+
+      {s.slug === "floor-plans" && floorPlanGallery.length > 0 ? (
+        <section className="mx-auto max-w-[1600px] px-5 pt-24 md:px-10 md:pt-32">
+          <Reveal>
+            <p className="label text-mute">Examples</p>
+            <h2 className="display mt-4 text-5xl md:text-6xl">Floor plans</h2>
+          </Reveal>
+          <div className="mt-10">
+            <Gallery images={floorPlanGallery} alt={`${site.name} floor plan`} />
           </div>
         </section>
       ) : null}

@@ -161,6 +161,15 @@ export const brokerageLogos: { name: string; src: string; w: number; h: number }
 // public/images/portraits/; w and h are the file's pixel size.
 export const portraitGallery: { src: string; w: number; h: number; caption?: string }[] = [];
 
+// Floor plan examples (Pierre's Google Drive folder, Dec 21 2026), shown on
+// the Floor Plans page. Files in public/images/floor-plans/.
+export const floorPlanGallery: { src: string; w: number; h: number; caption?: string }[] = [
+  { src: "/images/floor-plans/standard-1.jpg", w: 2400, h: 1800, caption: "Standard floor plan" },
+  { src: "/images/floor-plans/standard-2.jpg", w: 2400, h: 1800, caption: "Standard floor plan" },
+  { src: "/images/floor-plans/upgraded.jpg", w: 2400, h: 1800, caption: "Upgraded floor plan" },
+  { src: "/images/floor-plans/cad.jpg", w: 1024, h: 701, caption: "CAD floor plan" },
+];
+
 // Word for word from the Testimonials section of his current site.
 export const testimonials: { quote: string; name: string; brokerage: string; photo?: string }[] = [
   {

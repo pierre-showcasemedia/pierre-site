@@ -161,6 +161,19 @@ export const brokerageLogos: { name: string; src: string; w: number; h: number }
 // public/images/portraits/; w and h are the file's pixel size.
 export const portraitGallery: { src: string; w: number; h: number; caption?: string }[] = [];
 
+// Virtual staging, before and after (Pierre's Google Drive folder, Dec 21
+// 2026), shown with a slider on the Virtual Staging page. Each pair is the
+// same size. Files in public/images/staging/.
+export const stagingPairs: { before: string; after: string; w: number; h: number; room: string }[] = [
+  { before: "/images/staging/living-room-1-before.jpg", after: "/images/staging/living-room-1-after.jpg", w: 2000, h: 1328, room: "Living room" },
+  { before: "/images/staging/dining-1-before.jpg", after: "/images/staging/dining-1-after.jpg", w: 2000, h: 1333, room: "Dining room" },
+  { before: "/images/staging/bedroom-1-before.jpg", after: "/images/staging/bedroom-1-after.jpg", w: 2000, h: 1332, room: "Bedroom" },
+  { before: "/images/staging/deck-1-before.jpg", after: "/images/staging/deck-1-after.jpg", w: 2000, h: 1125, room: "Deck" },
+  { before: "/images/staging/family-room-1-before.jpg", after: "/images/staging/family-room-1-after.jpg", w: 2000, h: 1333, room: "Family room" },
+  { before: "/images/staging/bedroom-2-before.jpg", after: "/images/staging/bedroom-2-after.jpg", w: 2000, h: 1331, room: "Bedroom" },
+  { before: "/images/staging/dining-2-before.jpg", after: "/images/staging/dining-2-after.jpg", w: 2000, h: 1332, room: "Dining room" },
+];
+
 // Floor plan examples (Pierre's Google Drive folder, Dec 21 2026), shown on
 // the Floor Plans page. Files in public/images/floor-plans/.
 export const floorPlanGallery: { src: string; w: number; h: number; caption?: string }[] = [

@@ -5,7 +5,8 @@ import { CtaBand } from "@/components/CtaBand";
 import { Reveal } from "@/components/Reveal";
 import { ServiceMedia } from "@/components/ServiceMedia";
 import { ToursSection } from "@/components/ToursSection";
-import { floorPlanGallery, portraitGallery, services, site } from "@/config/site";
+import { floorPlanGallery, portraitGallery, services, site, stagingPairs } from "@/config/site";
+import { BeforeAfter } from "@/components/BeforeAfter";
 import { Gallery } from "@/components/Gallery";
 import { getService, itemsFor } from "@/lib/service-catalog";
 
@@ -94,6 +95,21 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           </Reveal>
           <div className="mt-10">
             <Gallery images={floorPlanGallery} alt={`${site.name} floor plan`} />
+          </div>
+        </section>
+      ) : null}
+
+      {s.slug === "staging" && stagingPairs.length > 0 ? (
+        <section className="mx-auto max-w-[1600px] px-5 pt-24 md:px-10 md:pt-32">
+          <Reveal>
+            <p className="label text-mute">Examples</p>
+            <h2 className="display mt-4 text-5xl md:text-6xl">Before and after</h2>
+            <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-ink-soft">Drag the handle to see each room empty and staged.</p>
+          </Reveal>
+          <div className="mt-10 grid gap-x-4 gap-y-10 md:grid-cols-2">
+            {stagingPairs.map((p) => (
+              <BeforeAfter key={p.before} {...p} />
+            ))}
           </div>
         </section>
       ) : null}

@@ -156,10 +156,28 @@ export const brokerageLogos: { name: string; src: string; w: number; h: number }
   { name: "Wisconsin School of Business", src: "/images/brokerages/wisschoolofbusiness.png", w: 336, h: 136 },
 ];
 
-// Business portraits (Pierre's Dropbox folder, Nov 22 2026), shown on the
-// Business Portraits page. Empty until the files arrive. Files go in
-// public/images/portraits/; w and h are the file's pixel size.
-export const portraitGallery: { src: string; w: number; h: number; caption?: string }[] = [];
+// Business portraits (Pierre's Google Drive folder, Dec 22 2026), shown on
+// the Business Portraits page. Files in public/images/portraits/, numbered
+// (no names in the file names); w and h are the file's pixel size.
+export const portraitGallery: { src: string; w: number; h: number; caption?: string }[] = [
+  { src: "/images/portraits/portrait-01.jpg", w: 2000, h: 1456 },
+  { src: "/images/portraits/portrait-02.jpg", w: 1333, h: 2000 },
+  { src: "/images/portraits/portrait-03.jpg", w: 2000, h: 1333 },
+  { src: "/images/portraits/portrait-04.jpg", w: 2000, h: 1333 },
+  { src: "/images/portraits/portrait-05.jpg", w: 1301, h: 2000 },
+  { src: "/images/portraits/portrait-06.jpg", w: 1520, h: 2000 },
+  { src: "/images/portraits/portrait-07.jpg", w: 1333, h: 2000 },
+  { src: "/images/portraits/portrait-08.jpg", w: 1374, h: 2000 },
+  { src: "/images/portraits/portrait-09.jpg", w: 1520, h: 2000 },
+  { src: "/images/portraits/portrait-10.jpg", w: 1520, h: 2000 },
+  { src: "/images/portraits/portrait-11.jpg", w: 1333, h: 2000 },
+  { src: "/images/portraits/portrait-12.jpg", w: 1333, h: 2000 },
+  { src: "/images/portraits/portrait-13.jpg", w: 2000, h: 1333 },
+  { src: "/images/portraits/portrait-14.jpg", w: 2000, h: 1333 },
+  { src: "/images/portraits/portrait-15.jpg", w: 2000, h: 1333 },
+  { src: "/images/portraits/portrait-16.jpg", w: 2000, h: 1333 },
+  { src: "/images/portraits/portrait-17.jpg", w: 2000, h: 2000 },
+];
 
 // Virtual staging, before and after (Pierre's Google Drive folder, Dec 21
 // 2026), shown with a slider on the Virtual Staging page. Each pair is the

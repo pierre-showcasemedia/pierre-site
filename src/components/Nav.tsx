@@ -54,7 +54,7 @@ export function Nav({ solid = false }: { solid?: boolean }) {
             {nav.map((item) =>
               item.href === "/services" ? (
                 // Pierre, Dec 18 2026: every service in a menu that opens on hover (and on keyboard focus).
-                <div key={item.href} className="group relative">
+                <div key={item.href} className="group relative flex items-center">
                   <Link
                     href={item.href}
                     aria-current={pathname.startsWith(item.href) ? "page" : undefined}

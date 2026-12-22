@@ -28,7 +28,7 @@
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
   --animate-hero-drift: hero-drift 14s var(--ease-out-soft) both;
-  --animate-marquee: marquee 48s linear infinite;
+  --animate-marquee: marquee 120s linear infinite; /* Pierre, Dec 22 2026: slower, so the logos can be read */
 
   @keyframes hero-drift {
     from { transform: scale(1.09); }

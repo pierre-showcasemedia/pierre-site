@@ -205,7 +205,7 @@ export const floorPlanGallery: { src: string; w: number; h: number; caption?: st
 export const testimonials: { quote: string; name: string; brokerage: string; photo?: string }[] = [
   {
     quote:
-      "I've been working with Pierre for several years as my favorite photographer for all of my listings. He has a very professional, warm and relaxed demeanor while maintaining a very high level of work and attention to detail. His photos are beautiful and represent my listings in their best possible light.",
+      "I've been working with Pierre for years as my favorite photographer for all of my listings. He has a very professional, warm and relaxed demeanor while maintaining a very high level of work and attention to detail. His photos are beautiful and represent my listings in their best possible light.",
     name: "Wendy Jones Hill, Realtor, Broker",
     brokerage: "Stark Company Realtors",
   },

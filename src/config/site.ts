@@ -44,7 +44,7 @@ export const site = {
   bookingLead: "We respond extremely quickly.",
   // How clients pay. Pierre invoices; the gallery unlocks once the invoice is paid.
   payment: {
-    agents: "Your gallery lands in your client portal, usually within 24 hours.",
+    agents: "Your gallery lands in your client portal within 24 hours, usually in the morning.",
     direct: "Your downloads open as soon as your invoice is paid.",
   },
   // The share image (Open Graph and schema.org): a home at twilight. 1200 x 630.
@@ -262,7 +262,7 @@ export const services: Service[] = [
     slug: "photography",
     name: "Showcase Photography",
     short: "Photography",
-    body: "Up to 40 images with Showcase editing: HDR detail, blue sky replacement as needed, window views, fire in the fireplaces and green grass. A free floor plan* comes with every shoot, up to 3,000 sq ft of total scanned space.",
+    body: "Up to 40 images with Showcase editing: HDR detail, blue sky replacement as needed, window views, fire in the fireplaces and green grass. A free floor plan comes with every shoot (up to 3,000 sq ft of total scanned space) and one virtual twilight exterior to grab attention.",
     image: "/images/site/service-photography.jpg",
     clip: null,
     href: "/services/photography", examples: "/portfolio",

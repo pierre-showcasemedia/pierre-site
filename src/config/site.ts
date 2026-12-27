@@ -352,12 +352,12 @@ export const howItWorks = [
   {
     step: "03",
     title: "Shoot",
-    body: "Photos, drone, a 3D tour and a floor plan in one visit, anywhere in Greater Madison.",
+    body: "Photos, drone, video, 3D tour, and a floor plan in one visit, anywhere in southern Wisconsin.",
   },
   {
     step: "04",
     title: "Gallery",
-    body: "Your gallery is in your client portal within 24 hours, 48 hours guaranteed.",
+    body: "Your gallery is in your client portal within 24 hours, typically in the morning.",
   },
 ];
 

@@ -377,7 +377,7 @@ export const tours: Tour[] = [
 export const gear = [
   { label: "Credentials", value: "PPA Master Photographer (M.Photog.) and Craftsman (Cr.)" },
   { label: "Drone", value: "FAA certified drone pilot" },
-  { label: "Experience", value: "30 years in commercial, real estate and portrait photography" },
+  { label: "Experience", value: "Over 30 years in commercial, real estate and portrait photography" },
   { label: "Teaching", value: "Madison College, and seminars and workshops across North America" },
   { label: "3D tours", value: "Matterport and Zillow" },
 ];

@@ -45,7 +45,7 @@ export const site = {
   // How clients pay. Pierre invoices; the gallery unlocks once the invoice is paid.
   payment: {
     agents: "Your gallery lands in your client portal within 24 hours, usually in the morning.",
-    direct: "Your downloads open as soon as your invoice is paid.",
+    direct: "Your downloads open with your paid invoice.",
   },
   // The share image (Open Graph and schema.org): a home at twilight. 1200 x 630.
   shareImage: { src: "/images/site/share.jpg", width: 1200, height: 630 },

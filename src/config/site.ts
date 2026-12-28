@@ -342,12 +342,12 @@ export const howItWorks = [
   {
     step: "01",
     title: "Book",
-    body: "Book online in about two minutes, or call or text us.",
+    body: "Book online in about two minutes, call or text us.",
   },
   {
     step: "02",
     title: "Confirm",
-    body: "No waiting days. We confirm your date and time quickly.",
+    body: "No waiting days. We confirm your date and time promptly.",
   },
   {
     step: "03",
@@ -357,7 +357,7 @@ export const howItWorks = [
   {
     step: "04",
     title: "Gallery",
-    body: "Your gallery is in your client portal within 24 hours, typically in the morning.",
+    body: "Your gallery is delivered to your client portal within 24 hours, typically in the morning.",
   },
 ];
 

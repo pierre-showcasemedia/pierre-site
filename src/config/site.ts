@@ -11,7 +11,7 @@ export const site = {
   owner: "Pierre Stephenson",
   tagline: "Make your property stand out.",
   positioning:
-    "Award-winning real estate and commercial photography, drone aerials, 3D virtual tours and video across Greater Madison, Dane County and Northern Illinois.",
+    "Award-winning real estate and commercial photography, drone aerials, 3D virtual tours and video across Greater Madison, Dane County, Southern Wisconsin and Northern Illinois.",
   description:
     "Showcase Media is a Madison, Wisconsin real estate and commercial media company: Showcase Photography with a free floor plan (up to 3,000 scanned sq ft), drone aerials, Matterport and Zillow 3D tours, walkthrough video, twilight, virtual staging and business portraits.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.showcasemedia.pro",
@@ -21,7 +21,7 @@ export const site = {
   // show: true adds a "Past galleries" link next to Client Login in the footer
   // and the mobile menu. Off until Pierre says yes.
   pastGalleries: { show: false, label: "Past galleries", url: "https://showcasemediallc.pic-time.com/client" },
-  market: "Greater Madison, Dane County and Northern Illinois",
+  market: "Greater Madison, Dane County, Southern Wisconsin and Northern Illinois",
   country: "Wisconsin",
   city: "Madison",
   serviceArea: "Greater Madison, Dane County, Wisconsin and Northern Illinois",
@@ -41,7 +41,7 @@ export const site = {
   turnaround: "within 24 hours",
   confirmWithin: "the same day",
   hours: "Shoots Monday to Friday, starting from 9:30 AM to 4 PM. We confirm every time; weekends and earlier or later times by request",
-  bookingLead: "We respond extremely quickly.",
+  bookingLead: "We respond promptly.",
   // How clients pay. Pierre invoices; the gallery unlocks once the invoice is paid.
   payment: {
     agents: "Your gallery lands in your client portal within 24 hours, usually in the morning.",

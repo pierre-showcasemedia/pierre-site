@@ -174,7 +174,6 @@ export const portraitGallery: { src: string; w: number; h: number; caption?: str
   { src: "/images/portraits/portrait-12.jpg", w: 1333, h: 2000 },
   { src: "/images/portraits/portrait-13.jpg", w: 2000, h: 1333 },
   { src: "/images/portraits/portrait-14.jpg", w: 2000, h: 1333 },
-  { src: "/images/portraits/portrait-15.jpg", w: 2000, h: 1333 },
   { src: "/images/portraits/portrait-16.jpg", w: 2000, h: 1333 },
   { src: "/images/portraits/portrait-17.jpg", w: 2000, h: 2000 },
 ];
@@ -182,7 +181,7 @@ export const portraitGallery: { src: string; w: number; h: number; caption?: str
 // Virtual staging, before and after (Pierre's Google Drive folder, Dec 21
 // 2026), shown with a slider on the Virtual Staging page. Each pair is the
 // same size. Files in public/images/staging/.
-export const stagingPairs: { before: string; after: string; w: number; h: number; room: string }[] = [
+export const stagingPairs: { before: string; after: string; w: number; h: number; room: string; beforeLabel?: string; afterLabel?: string }[] = [
   { before: "/images/staging/living-room-1-before.jpg", after: "/images/staging/living-room-1-after.jpg", w: 2000, h: 1328, room: "Living room" },
   { before: "/images/staging/dining-1-before.jpg", after: "/images/staging/dining-1-after.jpg", w: 2000, h: 1333, room: "Dining room" },
   { before: "/images/staging/bedroom-1-before.jpg", after: "/images/staging/bedroom-1-after.jpg", w: 2000, h: 1332, room: "Bedroom" },
@@ -190,6 +189,7 @@ export const stagingPairs: { before: string; after: string; w: number; h: number
   { before: "/images/staging/family-room-1-before.jpg", after: "/images/staging/family-room-1-after.jpg", w: 2000, h: 1333, room: "Family room" },
   { before: "/images/staging/bedroom-2-before.jpg", after: "/images/staging/bedroom-2-after.jpg", w: 2000, h: 1331, room: "Bedroom" },
   { before: "/images/staging/dining-2-before.jpg", after: "/images/staging/dining-2-after.jpg", w: 2000, h: 1332, room: "Dining room" },
+  { before: "/images/staging/winter-1-before.jpg", after: "/images/staging/winter-1-after.jpg", w: 2000, h: 1236, room: "Exterior, summer to virtual winter", beforeLabel: "Summer (original)", afterLabel: "Virtual winter" },
 ];
 
 // Floor plan examples (Pierre's Google Drive folder, Dec 21 2026), shown on
@@ -291,7 +291,7 @@ export const services: Service[] = [
     short: "Walkthrough Video",
     body: "Walkthrough and Agent Tour films set to music with advanced imaging options that elevate your property. Aerial intro and closing clips come with every film.",
     image: "/images/site/service-walkthrough.jpg",
-    clip: null,
+    clip: { mp4: "/media/walkthrough-loop.mp4" }, // a silent 6 second drone shot from his own walkthrough film (Dec 28 2026)
     href: "/services/video", examples: "/portfolio/video",
   },
   {

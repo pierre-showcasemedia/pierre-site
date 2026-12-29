@@ -65,14 +65,14 @@
         "h": 1067
       },
       {
-        "src": "/images/projects/interiors/12.jpg",
+        "src": "/images/projects/interiors/23.jpg",
         "w": 1600,
-        "h": 1067
+        "h": 1066
       },
       {
-        "src": "/images/projects/interiors/13.jpg",
+        "src": "/images/projects/interiors/24.jpg",
         "w": 1600,
-        "h": 1067
+        "h": 1066
       },
       {
         "src": "/images/projects/interiors/14.jpg",
@@ -111,11 +111,6 @@
       },
       {
         "src": "/images/projects/interiors/21.jpg",
-        "w": 1600,
-        "h": 1066
-      },
-      {
-        "src": "/images/projects/interiors/22.jpg",
         "w": 1600,
         "h": 1066
       }
@@ -197,6 +192,11 @@
         "src": "/images/projects/twilight/04.jpg",
         "w": 1600,
         "h": 1194
+      },
+      {
+        "src": "/images/projects/twilight/05.jpg",
+        "w": 1600,
+        "h": 1066
       }
     ]
   },

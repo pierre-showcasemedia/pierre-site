@@ -103,7 +103,7 @@ export default function Home() {
               Your listing partner in Southern Wisconsin.
             </h2>
             <p className="mt-8 max-w-3xl text-[17px] leading-relaxed text-ink-soft md:text-xl md:leading-relaxed">
-              Showcase Media LLC is a full service commercial and real estate media company, specializing in attention-grabbing photography, drone aerials, virtual tours, and cinematic videography.
+              Showcase Media LLC is a full service commercial and real estate media company, specializing in attention-grabbing photography, drone aerials, virtual tours, cinematic videography, and more...
             </p>
             <div className="mt-12 grid gap-8 border-t border-line pt-8 text-[15px] leading-relaxed text-ink-soft sm:grid-cols-2">
               <p>Serving the Greater Madison, Dane County, Southern Wisconsin and Northern Illinois areas. With over 30 years creating stunning visuals and personalized service, our work will help garner the attention your business and property deserves.</p>

@@ -40,7 +40,7 @@ export const site = {
   youtube: { handle: "@showcasemediapro", url: "https://www.youtube.com/@showcasemediapro" },
   turnaround: "within 24 hours",
   confirmWithin: "the same day",
-  hours: "Shoots Monday to Friday, starting from 9:30 AM to 4 PM. We confirm every time; weekends and earlier or later times by request",
+  hours: "Shoots Monday to Friday, starting from 9:30 AM to 4 PM. Weekends, earlier or later times by request. We confirm all requested times.",
   bookingLead: "We respond promptly.",
   // How clients pay. Pierre invoices; the gallery unlocks once the invoice is paid.
   payment: {

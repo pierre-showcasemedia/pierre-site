@@ -291,7 +291,7 @@ export const services: Service[] = [
     short: "Walkthrough Video",
     body: "Walkthrough and Agent Tour films set to music with advanced imaging options that elevate your property. Aerial intro and closing clips come with every film.",
     image: "/images/site/service-walkthrough.jpg",
-    clip: { mp4: "/media/walkthrough-loop.mp4" }, // a silent 6 second drone shot from his own walkthrough film (Dec 28 2026)
+    clip: { mp4: "/media/walkthrough-loop.mp4" }, // a silent 6 second exterior drone shot from his Equestrian Getaway film (Pierre, Dec 30 2026)
     href: "/services/video", examples: "/portfolio/video",
   },
   {

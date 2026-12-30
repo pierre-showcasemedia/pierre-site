@@ -5,7 +5,8 @@ import { CtaBand } from "@/components/CtaBand";
 import { Reveal } from "@/components/Reveal";
 import { ServiceMedia } from "@/components/ServiceMedia";
 import { ToursSection } from "@/components/ToursSection";
-import { floorPlanGallery, portraitGallery, services, site, stagingPairs } from "@/config/site";
+import { floorPlanGallery, portraitGallery, services, site, stagingPairs, walkthroughFilms } from "@/config/site";
+import { VideoFacade } from "@/components/VideoFacade";
 import { BeforeAfter } from "@/components/BeforeAfter";
 import { Gallery } from "@/components/Gallery";
 import { getService, itemsFor } from "@/lib/service-catalog";
@@ -109,6 +110,44 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           <div className="mt-10 grid gap-x-4 gap-y-10 md:grid-cols-2">
             {stagingPairs.map((p) => (
               <BeforeAfter key={p.before} {...p} />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {s.slug === "video" && walkthroughFilms.length > 0 ? (
+        <section className="mx-auto max-w-[1600px] px-5 pt-24 md:px-10 md:pt-32">
+          <Reveal>
+            <p className="label text-mute">Examples</p>
+            <h2 className="display mt-4 text-5xl md:text-6xl">Walkthrough films</h2>
+          </Reveal>
+          {walkthroughFilms.some((f) => f.wide) ? (
+            <div className="mt-10 grid gap-x-4 gap-y-8 md:grid-cols-3">
+              {walkthroughFilms.filter((f) => f.wide).map((f) => (
+                <figure key={f.id}>
+                  <VideoFacade
+                    video={`youtube:${f.id}`}
+                    cover={`https://i.ytimg.com/vi/${f.id}/hqdefault.jpg`}
+                    title={f.title}
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                  />
+                  <figcaption className="mt-3 text-sm text-mute">{f.title}</figcaption>
+                </figure>
+              ))}
+            </div>
+          ) : null}
+          <div className="mt-10 grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
+            {walkthroughFilms.filter((f) => !f.wide).map((f) => (
+              <figure key={f.id}>
+                <VideoFacade
+                  video={`youtube:${f.id}`}
+                  cover={`https://i.ytimg.com/vi/${f.id}/hqdefault.jpg`}
+                  title={f.title}
+                  aspect="aspect-[9/16]"
+                  sizes="(min-width: 1280px) 14vw, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                />
+                <figcaption className="mt-3 text-sm text-mute">{f.title}</figcaption>
+              </figure>
             ))}
           </div>
         </section>

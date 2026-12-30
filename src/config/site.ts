@@ -361,6 +361,23 @@ export const howItWorks = [
   },
 ];
 
+// Walkthrough films on Pierre's YouTube channel, in his order (Dec 30 2026).
+// Shown on the Walkthrough Videography page: the wide films first, then the
+// vertical ones; the player loads only when someone presses play. Add one:
+// its YouTube id, a short title, and wide: true if it isn't vertical.
+export const walkthroughFilms: { id: string; title: string; wide?: boolean }[] = [
+  { id: "AZmsY57nljY", wide: true, title: "Equestrian Getaway" },
+  { id: "IGN0PV8rkXg", title: "Prairie du Sac, agent tour" },
+  { id: "Gyw02JzyDRM", title: "Sun Prairie, signature walkthrough" },
+  { id: "ON3gvFr_-Ws", title: "Burlington, agent walkthrough" },
+  { id: "WRWwYp6ng_I", title: "DeForest walkthrough" },
+  { id: "NgoKQ1VYGwE", wide: true, title: "Spring Green walkthrough" },
+  { id: "0_cjtEO3YZE", title: "Stoughton, agent walkthrough" },
+  { id: "TihTiPBJVV4", title: "Madison walkthrough" },
+  { id: "GrqAV5Vvqdc", title: "Madison walkthrough" },
+  { id: "8UJnaB2sELU", wide: true, title: "Poynette walkthrough" },
+];
+
 // Films on YouTube (or Vimeo: "vimeo:<id>").
 export const films: { title: string; video: string; cover: string; location: string }[] = [];
 

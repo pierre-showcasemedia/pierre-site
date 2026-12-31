@@ -4,11 +4,10 @@ import { CtaBand } from "@/components/CtaBand";
 import { Reveal } from "@/components/Reveal";
 import { faqs, site } from "@/config/site";
 
-// Frequently asked questions (Pierre, Dec 31 2026). The questions and answers
-// are in src/config/site.ts (faqs), built from the site's own wording.
+// Frequently asked questions: Pierre's own (Dec 31 2026), in src/config/site.ts (faqs).
 export const metadata: Metadata = {
   title: "FAQ",
-  description: `Answers to common questions about booking, turnaround, travel and pricing with ${site.name}.`,
+  description: `Answers to common questions about booking, turnaround, preparing a home, weather, travel and payment with ${site.name}.`,
   alternates: { canonical: "/faq" },
 };
 

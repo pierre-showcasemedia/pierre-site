@@ -391,23 +391,31 @@ export const tours: Tour[] = [
   { title: "Zillow 3D tour", kind: "zillow", src: "https://www.zillow.com/view-imx/8ba0b55a-275a-4188-b1b8-05836bf048da?setAttribution=mls&wl=true&initialViewType=pano&utm_source=dashboard" },
 ];
 
-// The FAQ page (/faq, Pierre, Dec 31 2026). Every answer is built from the
-// wording elsewhere in this file, so a change there (hours, travel, turnaround)
-// shows here too. To add a question, add { q: "...", a: "..." }. Prices live on
-// the Pricing page, so answers point there instead of quoting them.
+// The FAQ page (/faq): Pierre's own questions and answers, from his
+// "Real Estate Shoot FAQs" PDF (Dec 31 2026), lightly tidied. Edit freely: each
+// entry is { q: "question", a: "answer" }, and an optional link under it.
 export function faqs(): { q: string; a: string; href?: string; link?: string }[] {
-  const tours = services.find((s) => s.slug === "tours");
   return [
-    { q: "How do I book a shoot?", a: howItWorks[0].body + " " + howItWorks[1].body, href: "/book", link: "Book a shoot" },
-    { q: "How soon will I get my photos?", a: serviceExtras.editing },
-    { q: "How will I receive my photos?", a: `${site.payment.agents} ${site.payment.direct}` },
-    { q: "When do you shoot?", a: site.hours },
-    { q: "What area do you serve, and is there a travel fee?", a: `We serve ${site.serviceArea}. ${site.travel}` },
-    { q: "Is a floor plan included?", a: serviceExtras.video.replace(/^\*/, "") },
-    { q: "Are your drone pilots licensed?", a: "Yes. Our drone work is flown by an FAA certified drone pilot." },
-    ...(tours ? [{ q: "Which 3D tours do you offer?", a: tours.body.replace(/\*/g, "") }] : []),
-    { q: "How much does a shoot cost?", a: "Prices depend on the finished size of the home and the services you choose. The Pricing page has the full list, and the booking form shows your estimate as you go.", href: "/pricing", link: "See pricing" },
-    { q: "Can I see examples of your work?", a: "Yes. The Portfolio has photography, twilight, commercial work and video, and each service page shows its own examples.", href: "/portfolio", link: "View the portfolio" },
+    { q: "How do I book a shoot?", a: "Book a shoot online, see your estimate as you go, and submit your scheduling request in under two minutes. Online bookings go straight into our system, and you're always welcome to call or text us with the details and any questions.", href: "/book", link: "Book a shoot" },
+    { q: "When will I receive my photos, floor plan, 3D tour or walkthrough video?", a: "Your gallery of photos, drone photos and floor plans arrives in your client area within 24 hours, typically in the morning before we head out for the next day of shoots. The link to your Matterport or Zillow 3D tour is delivered at the same time, within 24 hours. Walkthrough videos, agent tour videos and cinematic aerial videos are edited to music with special effects and optional advanced imaging effects, and typically take 48 to 72 hours." },
+    { q: "How far in advance should I schedule?", a: "It depends on how flexible the shoot schedule can be, how much time is needed onsite for the services you choose, and how busy the time of year is. Real estate shoots typically book about a week in advance. If your property needs a specific date and time, you may need to schedule a week ahead. If you can be flexible on the time of day, we can often book 1 to 3 days in advance." },
+    { q: "How long does a real estate photography shoot take?", a: "Photography for an average sized home typically takes about an hour. Extra time is needed for additional services or larger properties. Please ask in advance and let your client or anyone else involved know the timeframe." },
+    { q: "How should the home be prepared?", a: "Decluttering is the first step. Simplify the spaces as much as possible: clear the counters, put away personal items that distract or that you don't want shown publicly, turn on all the lights, open the blinds and drapes, hide outdoor trash bins, move cars from the driveway, and don't park directly in front of the house." },
+    { q: "Does the agent or homeowner need to be there?", a: "Not necessarily. We can use a lockbox, Supra or other arranged access, as long as the home is photo ready." },
+    { q: "Can you photograph an occupied home or one with pets?", a: "Things go faster and smoother when a home is unoccupied, but we work with homeowners and their pets all the time and will do our best to make the process as easy as possible." },
+    { q: "What happens if the weather is bad?", a: "We can still shoot through some minor bad weather. Exteriors can be photographed in light rain, with gray skies replaced by blue skies in editing, and interiors can be photographed as planned. Drone aerials need no rain. We schedule with the forecast in mind, and may return for exteriors and drone aerials if the weather is bad." },
+    { q: "Do you photograph rentals, commercial spaces or new construction?", a: "Yes. We work with owners, agents, builders, property managers and short term rental hosts." },
+    { q: "Do you charge for travel?", a: "Travel is free within 25 miles of our location on the east side of Madison, near Sun Prairie. Farther travel is $0.50 per mile round trip." },
+    { q: "What areas do you serve?", a: "We primarily serve Greater Madison, Dane County and southern Wisconsin communities. Travel outside these areas can be arranged by request." },
+    { q: "Are you insured?", a: "Yes. We're fully insured and happy to provide our certificate of coverage on request." },
+    { q: "What is your cancellation and rescheduling policy?", a: "You can cancel or reschedule for free up to 24 hours before your appointment. Later changes incur a 50% fee, plus any travel fees if we're already on the way." },
+    { q: "Are your drone pilots licensed?", a: "Yes. Our pilots are FAA Part 107 certified. All flights depend on the weather and comply with airspace restrictions." },
+    { q: "How can I use the photos?", a: "Your license covers marketing the property on the MLS, social media, your website and in print. Contact us about use by third parties, such as builders or stagers." },
+    { q: "Can you remove objects, declutter or defurnish a room in editing?", a: "Yes. Simple small object removal is included in our normal editing and can be requested. Removing clutter or defurnishing a room is treated as virtual staging and charged the same." },
+    { q: "When is payment due, and how do I pay?", a: "Payment is due when your photos are ready, and it unlocks the download. You can pay directly through our online invoice by credit card, debit card or ACH." },
+    { q: "Do virtual staging, virtual twilight or AI enhancements need to be disclosed?", a: "Wisconsin's 2025 Act 69, which takes effect January 1, 2027, requires disclosure of digitally or AI altered photo or video advertising that creates a false or misleading impression. We watermark every virtually staged, virtual twilight, defurnished, virtual season or other effect image that doesn't show the property exactly as it is. Any video with virtual or AI effects ends with a disclosure statement, in line with the law and MLS rules." },
+    { q: "Do you create horizontal or vertical tour videos?", a: "Both. Horizontal gives a wider, more cinematic view and suits viewers on a computer. Vertical suits social media and viewers who mostly watch on their phones." },
+    { q: "How long does my gallery stay online?", a: "Your gallery stays active for one year, so you can come back and download photos and floor plans at any time." },
   ];
 }
 

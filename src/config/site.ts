@@ -103,6 +103,7 @@ export const nav = [
   { href: "/services", label: "Services" },
   { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About" },
+  { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -389,6 +390,26 @@ export const tours: Tour[] = [
   { title: "Matterport 3D tour", kind: "matterport", src: "https://my.matterport.com/show/?m=jGmuVQBTaaB" },
   { title: "Zillow 3D tour", kind: "zillow", src: "https://www.zillow.com/view-imx/8ba0b55a-275a-4188-b1b8-05836bf048da?setAttribution=mls&wl=true&initialViewType=pano&utm_source=dashboard" },
 ];
+
+// The FAQ page (/faq, Pierre, Dec 31 2026). Every answer is built from the
+// wording elsewhere in this file, so a change there (hours, travel, turnaround)
+// shows here too. To add a question, add { q: "...", a: "..." }. Prices live on
+// the Pricing page, so answers point there instead of quoting them.
+export function faqs(): { q: string; a: string; href?: string; link?: string }[] {
+  const tours = services.find((s) => s.slug === "tours");
+  return [
+    { q: "How do I book a shoot?", a: howItWorks[0].body + " " + howItWorks[1].body, href: "/book", link: "Book a shoot" },
+    { q: "How soon will I get my photos?", a: serviceExtras.editing },
+    { q: "How will I receive my photos?", a: `${site.payment.agents} ${site.payment.direct}` },
+    { q: "When do you shoot?", a: site.hours },
+    { q: "What area do you serve, and is there a travel fee?", a: `We serve ${site.serviceArea}. ${site.travel}` },
+    { q: "Is a floor plan included?", a: serviceExtras.video.replace(/^\*/, "") },
+    { q: "Are your drone pilots licensed?", a: "Yes. Our drone work is flown by an FAA certified drone pilot." },
+    ...(tours ? [{ q: "Which 3D tours do you offer?", a: tours.body.replace(/\*/g, "") }] : []),
+    { q: "How much does a shoot cost?", a: "Prices depend on the finished size of the home and the services you choose. The Pricing page has the full list, and the booking form shows your estimate as you go.", href: "/pricing", link: "See pricing" },
+    { q: "Can I see examples of your work?", a: "Yes. The Portfolio has photography, twilight, commercial work and video, and each service page shows its own examples.", href: "/portfolio", link: "View the portfolio" },
+  ];
+}
 
 // The credentials list on the About page (from his About page).
 export const gear = [

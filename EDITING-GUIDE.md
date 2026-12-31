@@ -26,6 +26,7 @@ want to change.
 | The line under the services list (editing, turnaround, floor plan note) | `src/config/site.ts` | `serviceExtras` |
 | How it works (Book, Confirm, Shoot, Gallery) | `src/config/site.ts` | `howItWorks` |
 | Testimonials | `src/config/site.ts` | `testimonials` |
+| FAQ page questions and answers | `src/config/site.ts` | `faqs` (most answers reuse the wording above, so they update with it) |
 | Credentials list on the About page | `src/config/site.ts` | `gear` |
 | 3D tour links | `src/config/site.ts` | `tours` |
 | Brokerage logos and their names | `src/config/site.ts` | `brokerageLogos` |
